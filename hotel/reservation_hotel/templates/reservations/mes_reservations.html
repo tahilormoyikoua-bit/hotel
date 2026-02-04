@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Réservations - Hôtel Paradise</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding-top: 80px;
+            min-height: 100vh;
+        }
+
+        .navbar-custom {
+            background: #2C3E50;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white !important;
+        }
+
+        .nav-link {
+            color: white !important;
+            margin: 0 10px;
+        }
+
+        .nav-link:hover {
+            color: #B8860B !important;
+        }
+
+        .page-header {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #2C3E50;
+            margin-bottom: 10px;
+        }
+
+        .reservation-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .reservation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .card-header-custom {
+            padding: 20px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-en-attente {
+            background: linear-gradient(135deg, #f39c12 0%, #f1c40f 100%);
+            color: white;
+        }
+
+        .status-confirmee {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+        }
+
+        .status-annulee {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+        }
+
+        .status-terminee {
+            background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+            color: white;
+        }
+
+        .badge-custom {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .card-body-custom {
+            padding: 25px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #B8860B, #DAA520);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 15px;
+        }
+
+        .info-content {
+            flex: 1;
+        }
+
+        .info-label {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            margin-bottom: 2px;
+        }
+
+        .info-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .price-total {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #B8860B;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .btn-custom {
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-view {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+        }
+
+        .btn-view:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+            color: white;
+        }
+
+        .btn-cancel {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+        }
+
+        .btn-cancel:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .empty-state i {
+            font-size: 5rem;
+            color: #bdc3c7;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            font-family: 'Playfair Display', serif;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <i class="fas fa-hotel"></i>DIVA
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'chambres_list' %}">Chambres</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'mes_reservations' %}">Mes Réservations</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'logout' %}">Déconnexion</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENU -->
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">
+                <i class="fas fa-calendar-alt"></i> Mes Réservations
+            </h1>
+            <p class="text-muted mb-0">Gérez toutes vos réservations en un seul endroit</p>
+        </div>
+
+        {% if reservations %}
+            <div class="row">
+                {% for reservation in reservations %}
+                <div class="col-md-6 mb-4">
+                    <div class="reservation-card">
+                        <div class="card-header-custom status-{{ reservation.statut|lower|cut:' '|cut:'_' }}">
+                            <span>
+                                <i class="fas fa-bed"></i> Réservation #{{ reservation.id }}
+                            </span>
+                            <span class="badge-custom">{{ reservation.get_statut_display }}</span>
+                        </div>
+                        
+                        <div class="card-body-custom">
+                            <h5 class="mb-3">
+                                <i class="fas fa-door-open"></i> Chambre {{ reservation.chambre.numero }}
+                            </h5>
+                            <p class="text-muted mb-3">{{ reservation.chambre.type_chambre }}</p>
+
+                            <div class="info-row">
+                                <div class="info-icon">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <div class="info-content">
+                                    <div class="info-label">Arrivée</div>
+                                    <div class="info-value">{{ reservation.date_arrivee|date:"d/m/Y" }}</div>
+                                </div>
+                            </div>
+
+                            <div class="info-row">
+                                <div class="info-icon">
+                                    <i class="fas fa-calendar-times"></i>
+                                </div>
+                                <div class="info-content">
+                                    <div class="info-label">Départ</div>
+                                    <div class="info-value">{{ reservation.date_depart|date:"d/m/Y" }}</div>
+                                </div>
+                            </div>
+
+                            <div class="info-row">
+                                <div class="info-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="info-content">
+                                    <div class="info-label">Nombre de personnes</div>
+                                    <div class="info-value">{{ reservation.nb_personnes }} personne(s)</div>
+                                </div>
+                            </div>
+
+                            <div class="info-row">
+                                <div class="info-icon">
+                                    <i class="fas fa-moon"></i>
+                                </div>
+                                <div class="info-content">
+                                    <div class="info-label">Durée du séjour</div>
+                                    <div class="info-value">{{ reservation.calculer_duree }} nuit(s)</div>
+                                </div>
+                            </div>
+
+                            {% if reservation.commentaire %}
+                            <div class="info-row">
+                                <div class="info-icon">
+                                    <i class="fas fa-comment"></i>
+                                </div>
+                                <div class="info-content">
+                                    <div class="info-label">Commentaire</div>
+                                    <div class="info-value">{{ reservation.commentaire }}</div>
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            <div class="price-total">
+                                {{ reservation.prix_total }} €
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <a href="{% url 'chambre_detail' reservation.chambre.id %}" class="btn btn-custom btn-view flex-fill">
+                                    <i class="fas fa-eye"></i> Voir la chambre
+                                </a>
+                                
+                                {% if reservation.statut == 'EN_ATTENTE' or reservation.statut == 'CONFIRMEE' %}
+                                <form method="POST" action="{% url 'annuler_reservation' reservation.id %}" class="flex-fill" 
+                                      onsubmit="return confirm('Êtes-vous sûr de vouloir annuler cette réservation ?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-custom btn-cancel w-100">
+                                        <i class="fas fa-times"></i> Annuler
+                                    </button>
+                                </form>
+                                {% endif %}
+                            </div>
+
+                            <div class="text-center mt-3">
+                                <small class="text-muted">
+                                    <i class="fas fa-clock"></i> Créée le {{ reservation.date_creation|date:"d/m/Y à H:i" }}
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <i class="fas fa-calendar-times"></i>
+                <h3>Aucune réservation</h3>
+                <p class="text-muted mb-4">Vous n'avez pas encore effectué de réservation.</p>
+                <a href="{% url 'chambres_list' %}" class="btn btn-custom btn-view btn-lg">
+                    <i class="fas fa-search"></i> Découvrir nos chambres
+                </a>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

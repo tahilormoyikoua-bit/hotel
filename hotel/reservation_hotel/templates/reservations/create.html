@@ -1,0 +1,563 @@
+{% extends 'base.html' %}
+
+{% block title %}Réserver - Chambre {{ chambre.numero }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px 0;
+    }
+    
+    .reservation-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        margin-top: 30px;
+    }
+    
+    .info-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin: 25px 0;
+        background: #f8f9fa;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    
+    .info-table th {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 18px 20px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+    
+    .info-table td {
+        padding: 16px 20px;
+        border-bottom: 1px solid #e9ecef;
+        font-size: 1rem;
+    }
+    
+    .info-table tr:last-child td {
+        border-bottom: none;
+    }
+    
+    .info-table tr:nth-child(even) {
+        background-color: #f8f9fa;
+    }
+    
+    .info-table tr:nth-child(odd) {
+        background-color: white;
+    }
+    
+    .info-table tr:hover {
+        background-color: #f1f3ff;
+        transition: background-color 0.3s;
+    }
+    
+    .info-label {
+        font-weight: 600;
+        color: #495057;
+        width: 40%;
+    }
+    
+    .info-value {
+        color: #212529;
+        font-weight: 500;
+    }
+    
+    .price-highlight {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #667eea;
+        text-align: center;
+        margin: 20px 0;
+    }
+    
+    .form-section {
+        background: white;
+        padding: 30px;
+        border-top: 1px solid #e9ecef;
+    }
+    
+    .form-row {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 25px;
+    }
+    
+    .form-group {
+        flex: 1;
+    }
+    
+    .form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #495057;
+        font-size: 0.95rem;
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 14px;
+        border: 2px solid #dee2e6;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: all 0.3s;
+    }
+    
+    .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        outline: none;
+    }
+    
+    .counter-group {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin: 15px 0;
+    }
+    
+    .counter-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        border: 2px solid #667eea;
+        background: white;
+        color: #667eea;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .counter-btn:hover {
+        background: #667eea;
+        color: white;
+    }
+    
+    .counter-display {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #495057;
+        min-width: 50px;
+        text-align: center;
+    }
+    
+    .total-box {
+        background: linear-gradient(135deg, #f8f9ff 0%, #eef1ff 100%);
+        border-radius: 15px;
+        padding: 25px;
+        margin: 30px 0;
+        border-left: 5px solid #667eea;
+    }
+    
+    .total-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        padding-bottom: 10px;
+        border-bottom: 1px dashed #dee2e6;
+    }
+    
+    .total-row:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+    
+    .total-label {
+        color: #6c757d;
+        font-weight: 500;
+    }
+    
+    .total-value {
+        font-weight: 600;
+        color: #212529;
+    }
+    
+    .final-total {
+        font-size: 1.8rem;
+        color: #667eea;
+        font-weight: 700;
+    }
+    
+    .btn-group {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+    }
+    
+    .btn {
+        flex: 1;
+        padding: 16px;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: none;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn-secondary {
+        background: white;
+        color: #667eea;
+        border: 2px solid #667eea;
+    }
+    
+    .btn-secondary:hover {
+        background: #f8f9ff;
+    }
+    
+    .room-title {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+    
+    .room-title h1 {
+        margin: 0;
+        font-size: 2rem;
+        font-weight: 700;
+    }
+    
+    .room-subtitle {
+        opacity: 0.9;
+        margin-top: 10px;
+        font-size: 1.1rem;
+    }
+    
+    .equipment-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+    }
+    
+    .equipment-badge {
+        background: #e9ecef;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        color: #495057;
+    }
+    
+    @media (max-width: 768px) {
+        .form-row {
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .btn-group {
+            flex-direction: column;
+        }
+        
+        .info-table {
+            font-size: 0.9rem;
+        }
+        
+        .info-table th,
+        .info-table td {
+            padding: 12px 15px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="reservation-card">
+                <!-- En-tête -->
+                <div class="room-title">
+                    <h1>Réservation - Chambre {{ chambre.numero }}</h1>
+                    <div class="room-subtitle">{{ chambre.type_chambre }}</div>
+                </div>
+                
+                <!-- Tableau d'informations -->
+                <div style="padding: 0 30px;">
+                    <table class="info-table">
+                        <thead>
+                            <tr>
+                                <th colspan="2">Informations de la chambre</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="info-label">Type de chambre</td>
+                                <td class="info-value">{{ chambre.type_chambre }}</td>
+                            </tr>
+                            <tr>
+                                <td class="info-label">Prix par nuit</td>
+                                <td class="info-value">{{ chambre.prix_nuit }} €</td>
+                            </tr>
+                            <tr>
+                                <td class="info-label">Capacité maximum</td>
+                                <td class="info-value">{{ chambre.capacite }} personnes</td>
+                            </tr>
+                            <tr>
+                                <td class="info-label">Surface</td>
+                                <td class="info-value">{{ chambre.superficie }} m²</td>
+                            </tr>
+                            <tr>
+                                <td class="info-label">Équipements</td>
+                                <td class="info-value">
+                                    <div class="equipment-list">
+                                        {% for equipement in chambre.equipements.split %}
+                                            <span class="equipment-badge">{{ equipement }}</span>
+                                        {% endfor %}
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="info-label">Description</td>
+                                <td class="info-value">{{ chambre.description }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="price-highlight">
+                        {{ chambre.prix_nuit }} € / nuit
+                    </div>
+                </div>
+                
+                <!-- Formulaire de réservation -->
+                <div class="form-section">
+                    <form method="POST" id="reservationForm">
+                        {% csrf_token %}
+                        
+                        <!-- Dates -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Date d'arrivée</label>
+                                <input type="date" 
+                                       class="form-control"
+                                       id="date_arrivee" 
+                                       name="date_arrivee" 
+                                       min="{{ date_min|date:'Y-m-d' }}" 
+                                       required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Date de départ</label>
+                                <input type="date" 
+                                       class="form-control"
+                                       id="date_depart" 
+                                       name="date_depart" 
+                                       min="{{ date_min|date:'Y-m-d' }}" 
+                                       required>
+                            </div>
+                        </div>
+                        
+                        <!-- Personnes -->
+                        <div class="form-group">
+                            <label class="form-label">Nombre de personnes</label>
+                            <div class="counter-group">
+                                <button type="button" class="counter-btn" onclick="changeGuests(-1)">−</button>
+                                <div class="counter-display" id="guestCount">1</div>
+                                <button type="button" class="counter-btn" onclick="changeGuests(1)">+</button>
+                                <input type="hidden" id="nb_personnes" name="nb_personnes" value="1">
+                            </div>
+                            <small class="text-muted">Maximum: {{ chambre.capacite }} personnes</small>
+                        </div>
+                        
+                        <!-- Commentaire -->
+                        <div class="form-group">
+                            <label class="form-label">Demandes spéciales (optionnel)</label>
+                            <textarea class="form-control" 
+                                      id="commentaire" 
+                                      name="commentaire" 
+                                      rows="3" 
+                                      placeholder="Vos préférences, allergies, heures d'arrivée..."></textarea>
+                        </div>
+                        
+                        <!-- Récapitulatif du prix -->
+                        <div class="total-box">
+                            <h4 style="color: #667eea; margin-bottom: 20px; text-align: center;">
+                                Récapitulatif du prix
+                            </h4>
+                            
+                            <div class="total-row">
+                                <span class="total-label">Prix par nuit</span>
+                                <span class="total-value">{{ chambre.prix_nuit }} €</span>
+                            </div>
+                            
+                            <div class="total-row">
+                                <span class="total-label">Nombre de nuits</span>
+                                <span class="total-value" id="nightsCount">1</span>
+                            </div>
+                            
+                            <div class="total-row">
+                                <span class="total-label">Nombre de personnes</span>
+                                <span class="total-value" id="displayGuestCount">1</span>
+                            </div>
+                            
+                            <div class="total-row" style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #dee2e6;">
+                                <span class="total-label" style="font-size: 1.2rem;">Total estimé</span>
+                                <span class="total-value final-total" id="totalPrice">{{ chambre.prix_nuit }} €</span>
+                            </div>
+                            
+                            <div id="priceDetails" style="text-align: center; margin-top: 15px; color: #6c757d; font-size: 0.9rem;">
+                                1 nuit × {{ chambre.prix_nuit }} €
+                            </div>
+                        </div>
+                        
+                        <!-- Boutons -->
+                        <div class="btn-group">
+                            <a href="{% url 'chambre_detail' chambre.id %}" class="btn btn-secondary">
+                                ← Retour
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                Confirmer la réservation
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const dateArrivee = document.getElementById('date_arrivee');
+        const dateDepart = document.getElementById('date_depart');
+        const prixNuit = {{ chambre.prix_nuit }};
+        const capaciteMax = {{ chambre.capacite }};
+        const nbPersonnesInput = document.getElementById('nb_personnes');
+        const guestCount = document.getElementById('guestCount');
+        const displayGuestCount = document.getElementById('displayGuestCount');
+        const nightsCount = document.getElementById('nightsCount');
+        const totalPrice = document.getElementById('totalPrice');
+        const priceDetails = document.getElementById('priceDetails');
+        
+        // Date d'aujourd'hui
+        const today = new Date().toISOString().split('T')[0];
+        dateArrivee.min = today;
+        dateDepart.min = today;
+        dateArrivee.value = today;
+        
+        // Calcul des nuits
+        function calculateNights(arrivee, depart) {
+            if (!arrivee || !depart) return 0;
+            const arriveeDate = new Date(arrivee);
+            const departDate = new Date(depart);
+            const diffTime = departDate - arriveeDate;
+            return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        }
+        
+        // Mettre à jour le prix
+        function updatePrice() {
+            const arrivee = dateArrivee.value;
+            const depart = dateDepart.value;
+            const nuits = calculateNights(arrivee, depart);
+            
+            if (nuits > 0) {
+                const prixTotal = prixNuit * nuits;
+                nightsCount.textContent = nuits;
+                totalPrice.textContent = prixTotal.toFixed(2) + ' €';
+                priceDetails.textContent = `${nuits} nuit${nuits > 1 ? 's' : ''} × ${prixNuit} €`;
+                
+                // Animation du prix
+                totalPrice.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    totalPrice.style.transform = 'scale(1)';
+                }, 200);
+            } else {
+                nightsCount.textContent = '1';
+                totalPrice.textContent = prixNuit.toFixed(2) + ' €';
+                priceDetails.textContent = `1 nuit × ${prixNuit} €`;
+            }
+        }
+        
+        // Gestion du compteur de personnes
+        window.changeGuests = function(change) {
+            let current = parseInt(nbPersonnesInput.value);
+            let newValue = current + change;
+            
+            if (newValue >= 1 && newValue <= capaciteMax) {
+                nbPersonnesInput.value = newValue;
+                guestCount.textContent = newValue;
+                displayGuestCount.textContent = newValue;
+                
+                // Animation du compteur
+                guestCount.style.transform = 'scale(1.2)';
+                setTimeout(() => {
+                    guestCount.style.transform = 'scale(1)';
+                }, 200);
+                
+                updatePrice();
+            }
+        }
+        
+        // Événements sur les dates
+        dateArrivee.addEventListener('change', function() {
+            if (this.value) {
+                dateDepart.min = this.value;
+                if (dateDepart.value && dateDepart.value < this.value) {
+                    dateDepart.value = '';
+                }
+            }
+            updatePrice();
+        });
+        
+        dateDepart.addEventListener('change', updatePrice);
+        
+        // Validation du formulaire
+        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+            const arrivee = dateArrivee.value;
+            const depart = dateDepart.value;
+            const nuits = calculateNights(arrivee, depart);
+            
+            if (nuits <= 0) {
+                e.preventDefault();
+                alert('❌ La date de départ doit être après la date d\'arrivée.');
+                return false;
+            }
+            
+            if (nuits > 30) {
+                e.preventDefault();
+                alert('❌ La réservation maximum est de 30 nuits.');
+                return false;
+            }
+            
+            // Animation du bouton
+            const submitBtn = this.querySelector('.btn-primary');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = 'Traitement en cours...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 3000);
+        });
+        
+        // Initialiser le prix
+        updatePrice();
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+
+{% block title %}Nos Chambres{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0">
+    <!-- Hero Section avec image de fond et animation -->
+    <div class="hero-section position-relative text-white d-flex align-items-center justify-content-center"
+         style="background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80'); 
+                background-size: cover; background-position: center; min-height: 50vh;">
+        <div class="text-center animate__animated animate__fadeInDown">
+            <h1 class="display-4 fw-bold mb-3">Nos Chambres & Suites</h1>
+            <p class="lead mb-4">Découvrez nos hébergements élégants conçus pour votre confort.</p>
+            <div class="d-flex justify-content-center gap-4">
+                <span><i class="fas fa-star text-warning me-1"></i>5 étoiles</span>
+                <span><i class="fas fa-wifi me-1"></i>Wi-Fi gratuit</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5">
+    <!-- Section des chambres -->
+    <div class="row">
+        {% for chambre in chambres %}
+        <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+            <div class="card h-100 shadow border-0 overflow-hidden room-card animate__animated animate__fadeInUp">
+                <!-- Badge de statut -->
+                <div class="position-absolute top-0 end-0 m-2">
+                    {% if chambre.disponible %}
+                    <span class="badge bg-success bg-opacity-90 p-1 px-2 small">Disponible</span>
+                    {% else %}
+                    <span class="badge bg-secondary bg-opacity-90 p-1 px-2 small">Complet</span>
+                    {% endif %}
+                </div>
+                
+                <!-- Image avec effet de zoom -->
+                <div class="room-image-wrapper overflow-hidden" style="height: 200px;">
+                    {% if chambre.image %}
+                        <img src="{{ chambre.image.url }}" class="card-img-top h-100 w-100 room-image" alt="Chambre {{ chambre.numero }}">
+                    {% else %}
+                        <div class="h-100 w-100 d-flex align-items-center justify-content-center bg-gradient-primary">
+                            <i class="fas fa-bed fa-3x text-white"></i>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div class="card-body p-3">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <h5 class="h6 mb-1 fw-bold">Chambre {{ chambre.numero }}</h5>
+                            <p class="text-muted small mb-0">{{ chambre.type_chambre }}</p>
+                        </div>
+                        <div class="text-end">
+                            <div class="h5 text-primary fw-bold mb-0">{{ chambre.prix_nuit }}<small class="fs-6 text-muted">€/nuit</small></div>
+                        </div>
+                    </div>
+                    
+                    <p class="card-text small text-muted mb-3">{{ chambre.description|truncatewords:15 }}</p>
+                    
+                    <!-- Features -->
+                    <div class="room-features mb-3">
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <div class="d-flex align-items-center">
+                                    <div class="feature-icon rounded-circle bg-light p-2 me-2 shadow-sm">
+                                        <i class="fas fa-users text-primary small"></i>
+                                    </div>
+                                    <div>
+                                        <small class="text-muted d-block x-small">Capacité</small>
+                                        <strong class="small">{{ chambre.capacite }} pers.</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="d-flex align-items-center">
+                                    <div class="feature-icon rounded-circle bg-light p-2 me-2 shadow-sm">
+                                        <i class="fas fa-ruler-combined text-primary small"></i>
+                                    </div>
+                                    <div>
+                                        <small class="text-muted d-block x-small">Surface</small>
+                                        <strong class="small">{{ chambre.surface|default:"25" }} m²</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Équipements -->
+                    <div class="room-amenities mb-3">
+                        <h6 class="small fw-bold mb-1">Équipements:</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-light text-dark border small"><i class="fas fa-wifi me-1"></i>Wi-Fi</span>
+                            <span class="badge bg-light text-dark border small"><i class="fas fa-tv me-1"></i>TV</span>
+                            <span class="badge bg-light text-dark border small"><i class="fas fa-snowflake me-1"></i>Clim</span>
+                            {% if chambre.type_chambre == "suite" or chambre.type_chambre == "deluxe" %}
+                            <span class="badge bg-light text-dark border small"><i class="fas fa-hot-tub me-1"></i>SPA</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <a href="{% url 'chambre_detail' chambre.pk %}" class="btn btn-primary btn-sm btn-animate">
+                            <i class="fas fa-eye me-1"></i>Voir détails
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-4">
+            <div class="empty-state p-4 rounded-3 bg-light animate__animated animate__fadeIn">
+                <i class="fas fa-bed fa-3x text-muted mb-3"></i>
+                <h4 class="mb-2">Aucune chambre disponible</h4>
+                <p class="text-muted mb-3">Toutes nos chambres sont actuellement complètes.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Styles CSS -->
+<style>
+    /* Animations */
+    .btn-animate {
+        transition: all 0.3s ease;
+    }
+    .btn-animate:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .room-image {
+        transition: transform 0.6s ease;
+        object-fit: cover;
+    }
+    .room-card:hover .room-image {
+        transform: scale(1.1);
+    }
+
+    .room-card {
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+        border-radius: 12px;
+    }
+    .room-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 24px rgba(0,0,0,0.15) !important;
+    }
+
+    /* Hero section */
+    .hero-section h1, .hero-section p {
+        text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .hero-section {
+            min-height: 35vh;
+        }
+        .display-4 {
+            font-size: 2rem;
+        }
+        .lead {
+            font-size: 1rem;
+        }
+    }
+    @media (max-width: 576px) {
+        .room-image-wrapper {
+            height: 150px !important;
+        }
+    }
+</style>
+
+<!-- Animation library -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+{% endblock %}
